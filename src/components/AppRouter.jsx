@@ -1,5 +1,6 @@
 import { BrowserRouter, Switch, Route, Redirect } from "react-router-dom";
 import HomePage from "../views/HomePage";
+import LyrenalPage from "../views/LyrenalPage";
 import NavBar from "./NavBar";
 import Footer from "./Footer";
 
@@ -25,6 +26,7 @@ const AppRouter = () => {
     <BrowserRouter>
       <Switch>
         <Route exact path="/" component={HomePage} />
+        <Route exact path="/lyrenal" component={LyrenalPage} />
         <Route
           exact
           path="/projects"
