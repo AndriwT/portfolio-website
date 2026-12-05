@@ -1,0 +1,218 @@
+@import url("https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@800&family=Pixelify+Sans:wght@500&display=swap");
+
+.now {
+  --now-night: #0f1426;
+  --now-parch: #f1e3c4;
+  --now-dim: #c9bc9f;
+  --now-gold: #f4c64f;
+  --now-ember: #ef8a3c;
+  --now-pixel: "Pixelify Sans", ui-monospace, monospace;
+
+  margin: 0 0 56px;
+  color: var(--now-parch);
+  background: radial-gradient(ellipse at 85% 110%, rgba(239, 138, 60, 0.3), transparent 55%),
+    linear-gradient(160deg, #0b0e1a 0%, #161f3a 100%);
+  border: 4px solid #1a1208;
+  box-shadow: 10px 10px 0 #1a1208, var(--shadow);
+  overflow: hidden;
+}
+
+.now-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  background: var(--now-gold);
+  color: #1a1208;
+  font-family: var(--now-pixel);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.now-dot {
+  width: 12px;
+  height: 12px;
+  background: #c8432f;
+  box-shadow: 0 0 0 3px rgba(200, 67, 47, 0.3);
+  animation: now-pulse 1.4s steps(2) infinite;
+}
+
+@keyframes now-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.now-sep {
+  opacity: 0.6;
+}
+
+.now-updated {
+  margin-left: auto;
+  font-size: 13px;
+  opacity: 0.75;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.now-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 36px;
+  align-items: center;
+  padding: 36px 36px 40px;
+}
+
+.now-meta {
+  margin: 0 0 8px;
+  font-family: var(--now-pixel);
+  font-size: 14px;
+  color: var(--now-ember);
+}
+
+.now h3 {
+  margin: 0;
+  font-family: "Grenze Gotisch", var(--serif);
+  font-weight: 800;
+  font-size: clamp(64px, 8vw, 104px);
+  line-height: 0.9;
+  color: var(--now-parch);
+  text-shadow: 0 5px 0 #3a2312;
+}
+
+.now-summary {
+  margin: 18px 0 0;
+  color: var(--now-parch);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.now-facts {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  color: var(--now-dim);
+  font-size: 15px;
+}
+
+.now-facts strong {
+  color: var(--now-gold);
+  font-weight: 600;
+}
+
+.now-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.now-btn {
+  display: inline-block;
+  padding: 12px 20px;
+  font-family: var(--now-pixel);
+  font-size: 16px;
+  text-decoration: none;
+  color: #1a1208;
+  background: var(--now-gold);
+  border: 3px solid #1a1208;
+  box-shadow: 4px 4px 0 #000;
+  transition: transform 0.08s steps(2), box-shadow 0.08s steps(2);
+}
+
+.now-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #000;
+  color: #1a1208;
+}
+
+.now-btn.ghost {
+  background: transparent;
+  color: var(--now-parch);
+  border-color: var(--now-parch);
+  box-shadow: 4px 4px 0 rgba(241, 227, 196, 0.25);
+}
+
+.now-btn.ghost:hover {
+  color: var(--now-gold);
+  border-color: var(--now-gold);
+}
+
+.now-media {
+  position: relative;
+  display: block;
+  padding-bottom: 40px;
+}
+
+.now-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 4px solid #3a2312;
+  box-shadow: 8px 8px 0 #000;
+  image-rendering: pixelated;
+  transition: transform 0.2s ease;
+}
+
+.now-media:hover .now-shot {
+  transform: translateY(-4px) rotate(-0.6deg);
+}
+
+.now-scene {
+  position: absolute;
+  left: -30px;
+  right: 10px;
+  bottom: -18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.now-player,
+.now-fire {
+  display: block;
+  max-width: none;
+  image-rendering: pixelated;
+}
+
+.now-fire {
+  margin-bottom: 18px;
+  filter: drop-shadow(0 0 18px rgba(239, 138, 60, 0.85));
+}
+
+@media (max-width: 860px) {
+  .now-grid {
+    grid-template-columns: 1fr;
+    padding: 28px 22px 34px;
+  }
+  .now-scene {
+    left: -20px;
+  }
+}
+
+@media (max-width: 520px) {
+  .now-updated {
+    display: none;
+  }
+  .now-player {
+    width: 112px;
+    height: 112px;
+  }
+  .now-fire {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .now-dot,
+  .now-shot {
+    animation: none;
+    transition: none;
+  }
+}

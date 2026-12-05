@@ -296,9 +296,14 @@ const LyrenalPage = () => {
     const prev = document.title;
     document.title = "Lyrenal · a pixel-art RPG by Andriw Tapanes";
     document.body.classList.add("lyr-body");
+    const id = window.location.hash.slice(1);
+    const frame = id
+      ? requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
+      : 0;
     return () => {
       document.title = prev;
       document.body.classList.remove("lyr-body");
+      cancelAnimationFrame(frame);
     };
   }, []);
 
@@ -437,7 +442,7 @@ const LyrenalPage = () => {
           </SectionHead>
           <div className="barrow-grid">
             <figure className="barrow-map">
-              <img src={shot("barrow-map", "png")} alt="Top-down map of Huntmaster's Barrow" loading="lazy" />
+              <img src={shot("barrow-map", "png")} alt="Top-down map of Huntmaster's Barrow" width="640" height="1058" loading="lazy" />
               <figcaption>The whole barrow, straight out of the Unity editor.</figcaption>
             </figure>
             <ol className="chambers">
@@ -452,7 +457,7 @@ const LyrenalPage = () => {
 
           <div className="hall">
             <figure>
-              <img src={shot("barrow-hall")} alt="The Hall of the Hunt, with four creature plates on the floor" loading="lazy" />
+              <img src={shot("barrow-hall")} alt="The Hall of the Hunt, with four creature plates on the floor" width="1008" height="672" loading="lazy" />
               <figcaption>Hall of the Hunt. The scroll in the middle holds the verse.</figcaption>
             </figure>
             <div>
@@ -502,7 +507,7 @@ const LyrenalPage = () => {
           <div className="gallery">
             {gallery.map((g) => (
               <figure key={g.img}>
-                <img src={g.img} alt={g.caption} loading="lazy" />
+                <img src={g.img} alt={g.caption} width="1008" height="630" loading="lazy" />
                 <figcaption>{g.caption}</figcaption>
               </figure>
             ))}

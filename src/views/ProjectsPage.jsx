@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import projects from "../components/ProjectsInfo";
 import ProjectDialog from "../components/ProjectCard";
+import NowBuilding from "../components/NowBuilding";
 
 const numberFor = (index) => String(index + 1).padStart(2, "0");
 
@@ -15,11 +16,13 @@ const WorkSection = () => {
         <p className="eyebrow">Selected work</p>
         <h2>Projects with a job to do.</h2>
         <p className="lede">
-          A bakery shop, a chat product, a hackathon map, a canvas game, and a
-          Pokédex. Open any of them for the full story, or jump straight to the
-          live site.
+          What I'm building right now, then a bakery shop, a chat product, a
+          hackathon map, a canvas game, and a Pokédex. Open any of them for the
+          full story, or jump straight to the live site.
         </p>
       </div>
+
+      <NowBuilding />
 
       <article className="feature">
         <button
